@@ -916,6 +916,11 @@ var presets = []PresetDef{
 		Chat: "http://localhost:11234/v1", Responses: "http://localhost:11234/v1", Anthropic: "http://localhost:11234",
 		Decide: "http://localhost:11234/v1",
 		Note:   "local server, port 11234 by default", Website: "https://github.com/ddalcu/mlx-serve"},
+	// Rapid-MLX's /v1/responses rejects custom tools such as Codex's
+	// apply_patch, so leave Responses unset and use magpie's Chat translation.
+	{ID: "rapid-mlx", Name: "Rapid-MLX", Icon: "rapid-mlx", Kind: KindLocal, NoKey: true,
+		Chat: "http://localhost:8000/v1", Anthropic: "http://localhost:8000",
+		Note: "local server, port 8000 by default", Website: "https://github.com/raullenchai/Rapid-MLX"},
 	// llama.cpp's llama-server (github.com/ggml-org/llama.cpp,
 	// tools/server): Chat at /v1, Anthropic Messages at /v1/messages (the
 	// root here), no key unless started with --api-key. Port 9931 since
